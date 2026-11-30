@@ -194,9 +194,15 @@
      While data-endpoint is empty (review draft) nothing is sent anywhere. */
   var form = $('form[data-contact]');
   if (form) {
-    // ?area=... (from "Register interest" and service links) pre-selects the area of interest
+    // ?area=... (from "Register interest" and service links) pre-selects the area of interest.
+    // The PoCT page's shared buttons (header, sticky, footer) carry no ?area, so a visitor
+    // arriving from that page gets PoCT pre-selected too.
     try {
       var area = new URLSearchParams(location.search).get('area');
+      if (!area && document.referrer) {
+        var ref = new URL(document.referrer);
+        if (ref.origin === location.origin && /\/poct-consultancy\/$/.test(ref.pathname)) area = 'poct';
+      }
       var sel = $('select[name="area"]', form);
       if (area && sel && $('option[value="' + area.replace(/[^a-z-]/g, '') + '"]', sel)) sel.value = area;
     } catch (err) { /* old browsers: leave the default */ }

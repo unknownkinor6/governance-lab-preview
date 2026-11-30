@@ -106,26 +106,21 @@
               <span class="err" id="e-email">Please enter a valid email address.</span>
             </div>
             <div class="field">
-              <label for="f-tel">Telephone <span class="opt">(optional)</span></label>
-              <input id="f-tel" name="telephone" type="tel" autocomplete="tel">
+              <label for="f-area">Area of interest <span class="opt">(optional)</span></label>
+              <select id="f-area" name="area">
+                <option value="">Choose one</option>
+                <option value="governance-review">Clinical governance review</option>
+                <option value="poct">PoCT consultancy</option>
+                <option value="audit-improvement">Clinical audit and improvement support</option>
+                <option value="policy-procedure">Policy and procedure development</option>
+                <option value="training-competency">Training and competency frameworks</option>
+                <option value="risk-learning">Risk and incident learning support</option>
+                <option value="resources">Governance resources</option>
+                <option value="self-assessment-pack">PoCT Self-Assessment Pack</option>
+                <option value="self-assessment-review">PoCT Self-Assessment Pack with Expert Review</option>
+                <option value="other">Something else</option>
+              </select>
             </div>
-          </div>
-          <div class="field">
-            <label for="f-area">Area of interest</label>
-            <select id="f-area" name="area" required aria-describedby="e-area">
-              <option value="">Choose one</option>
-              <option value="governance-review">Clinical governance review</option>
-              <option value="poct">PoCT consultancy</option>
-              <option value="audit-improvement">Clinical audit and improvement support</option>
-              <option value="policy-procedure">Policy and procedure development</option>
-              <option value="training-competency">Training and competency frameworks</option>
-              <option value="risk-learning">Risk and incident learning support</option>
-              <option value="resources">Governance resources</option>
-              <option value="self-assessment-pack">PoCT Self-Assessment Pack</option>
-              <option value="self-assessment-review">PoCT Self-Assessment Pack with Expert Review</option>
-              <option value="other">Something else</option>
-            </select>
-            <span class="err" id="e-area">Please choose an area of interest.</span>
           </div>
           <div class="field">
             <label for="f-msg">Message</label>
